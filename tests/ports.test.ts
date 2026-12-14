@@ -33,3 +33,7 @@ test('rejects oversized ranges', () => {
 test('rejects zero as a port', () => {
   assert.throws(() => parsePortRange('0'), /out of range/);
 });
+
+test('rejects malformed text', () => {
+  assert.throws(() => parsePortRange('abc'), /invalid port range/);
+});
